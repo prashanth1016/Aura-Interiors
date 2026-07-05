@@ -1,26 +1,370 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================
+   AURA INTERIORS — LUXURY DESIGN SYSTEM
+   ============================================ */
+
+@theme {
+  /* ── Color Palette ─────────────────────── */
+  --color-warm-white: #FAF9F6;
+  --color-ivory: #F5F0E8;
+  --color-stone: #E8E0D0;
+  --color-charcoal: #2E2E2E;
+  --color-graphite: #1A1A1A;
+  --color-matte-black: #0A0A0A;
+  --color-champagne: #C4A265;
+  --color-champagne-light: #D4B87A;
+  --color-champagne-dark: #A8884F;
+  --color-walnut: #5C4033;
+  --color-wood: #8B6F4E;
+  --color-concrete: #9E9E9E;
+  --color-warm-grey: #8A8A8A;
+  
+  /* Legacy aliases for migration ease */
+  --color-primary: #FAF9F6;
+  --color-secondary: #E8E0D0;
+  --color-accent: #C4A265;
+  --color-dark: #2E2E2E;
+  --color-luxury-black: #0A0A0A;
+
+  /* ── Typography ────────────────────────── */
+  --font-cormorant: var(--font-cormorant);
+  --font-inter: var(--font-inter);
+  --font-playfair: var(--font-playfair);
+
+  /* ── Shadows ───────────────────────────── */
+  --shadow-luxury: 0 10px 30px -10px rgba(196, 162, 101, 0.1);
+  --shadow-luxury-hover: 0 20px 40px -15px rgba(196, 162, 101, 0.25);
+  --shadow-glass: 0 8px 32px 0 rgba(10, 10, 10, 0.05);
+  --shadow-elevated: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.06);
+  
+  /* ── Animations ────────────────────────── */
+  --animate-spin-slow: spin 12s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-pulse-gold: pulse-gold 2s ease-in-out infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Custom Keyframes ─────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes reveal-up {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  30% { transform: translate(3%, -15%); }
+  50% { transform: translate(12%, 9%); }
+  70% { transform: translate(9%, 4%); }
+  90% { transform: translate(-1%, 7%); }
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+html {
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-warm-white);
+  color: var(--color-matte-black);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-champagne);
+  color: var(--color-warm-white);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair), serif;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+/* ============================================
+   LUXURY UTILITY CLASSES
+   ============================================ */
+
+/* ── Text Stroke ─────────────────────────── */
+.text-stroke-champagne {
+  -webkit-text-stroke: 1.5px var(--color-champagne);
+  color: transparent;
+}
+
+.text-stroke-dark {
+  -webkit-text-stroke: 1px var(--color-charcoal);
+  color: transparent;
+}
+
+/* ── Section Label ───────────────────────── */
+.section-label {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+}
+
+/* ── Cormorant Body Text ─────────────────── */
+.body-serif {
+  font-family: var(--font-cormorant), serif;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* ── Ambient Radial Mesh Backgrounds ─────── */
+.ambient-mesh {
+  background: 
+    radial-gradient(at 0% 0%, rgba(232, 224, 208, 0.3) 0px, transparent 50%),
+    radial-gradient(at 60% 30%, rgba(196, 162, 101, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(250, 249, 246, 0.8) 0px, transparent 50%);
+}
+
+.ambient-mesh-dark {
+  background:
+    radial-gradient(at 0% 100%, rgba(196, 162, 101, 0.06) 0px, transparent 50%),
+    radial-gradient(at 80% 20%, rgba(26, 26, 26, 0.9) 0px, transparent 50%);
+  background-color: var(--color-matte-black);
+}
+
+/* ── Glass Panels ────────────────────────── */
+.glass-panel {
+  background: rgba(250, 249, 246, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(196, 162, 101, 0.15);
+  box-shadow: 0 20px 50px rgba(10, 10, 10, 0.03);
+}
+
+.glass-panel-dark {
+  background: rgba(10, 10, 10, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Spotlight Follow Mouse ──────────────── */
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(196, 162, 101, 0.06),
+    transparent 80%
+  );
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* ── Border Drawing Animation ────────────── */
+.border-drawing {
+  position: relative;
+}
+
+.border-drawing::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--color-champagne);
+  transition: width 0.4s ease-out;
+}
+
+.border-drawing:hover::after {
+  width: 100%;
+}
+
+/* ── Gold Shimmer Button ─────────────────── */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(196, 162, 101, 0.15),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.btn-shimmer:hover::before {
+  left: 100%;
+}
+
+/* ── Film Grain Overlay ──────────────────── */
+.grain-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+/* ── Image Reveal Mask ───────────────────── */
+.image-reveal {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.image-reveal.revealed {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ============================================
+   LENIS SMOOTH SCROLL
+   ============================================ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-warm-white);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-champagne);
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-champagne-dark);
+}
+
+/* ============================================
+   CUSTOM CURSOR
+   ============================================ */
+.custom-cursor {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-champagne);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+}
+
+.custom-cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(196, 162, 101, 0.5);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9998;
+}
+
+@media (min-width: 1024px) {
+  .cursor-active,
+  .cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* ============================================
+   PAGE TRANSITIONS
+   ============================================ */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-transition-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), 
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================
+   RESPONSIVE TYPOGRAPHY SCALE
+   ============================================ */
+@media (max-width: 640px) {
+  .hero-heading {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .hero-heading {
+    font-size: clamp(3.5rem, 6vw, 5rem);
+  }
+}
+
+@media (min-width: 1025px) {
+  .hero-heading {
+    font-size: clamp(4.5rem, 5vw, 7rem);
+  }
 }
